@@ -1,0 +1,38 @@
+```text
+type buku <
+    kode : string
+    judul : string
+    penerbit : string
+    tahun : integer
+>
+
+type tabBuku : array [0..499] of buku
+
+procedure tambahBuku(in/out T : tabBuku, in/out N : integer)
+{I.S. terdefinisi array T berisi data sejumlah N buku
+ F.S. array T bertambah 1 buku baru, tampilkan "data penuh" apabila array telah penuh}
+
+algoritma
+    if N >= 500 then
+        output("data penuh")
+    else
+        input(T[N].kode, T[N].judul, T[N].penerbit, T[N].tahun)
+        N <- N + 1
+    endif
+endprocedure
+
+procedure cetak(in T : tabBuku, in N : integer, in X : string)
+{I.S. terdefinisi array T berisi data sejumlah N buku, dan string X
+ F.S. menampilkan data buku yang diterbitkan oleh penerbit X}
+ 
+kamus
+    i : integer
+algoritma
+    for i <- 0 to N-1 do
+        if T[i].penerbit = X then
+            output("Kode: ", T[i].kode, ", Judul: ", T[i].judul,
+                   ", Penerbit: ", T[i].penerbit, ", Tahun: ", T[i].tahun)
+        endif
+    endfor
+endprocedure
+```
