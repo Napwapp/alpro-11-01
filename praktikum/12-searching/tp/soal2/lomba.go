@@ -1,9 +1,7 @@
 package main
-
 import "fmt"
 
 const NMAX int = 100
-
 type Peserta struct {
 	id, nama string
 	nilai    int
@@ -12,7 +10,6 @@ type Peserta struct {
 
 type TabPeserta [NMAX]Peserta
 
-// idxTerbaik: nilai tertinggi; jika sama, pilih durasi paling cepat.
 func idxTerbaik(T TabPeserta, n int) int {
 	idx := 0
 	for i := 1; i < n; i++ {
@@ -24,7 +21,6 @@ func idxTerbaik(T TabPeserta, n int) int {
 	return idx
 }
 
-// idxTerendah: nilai terendah; jika sama, pilih durasi paling lama.
 func idxTerendah(T TabPeserta, n int) int {
 	idx := 0
 	for i := 1; i < n; i++ {
@@ -36,8 +32,6 @@ func idxTerendah(T TabPeserta, n int) int {
 	return idx
 }
 
-// diAtasRata: jumlah peserta dengan nilai di atas rata-rata seluruh peserta.
-// Perbandingan nilai*n > total dipakai agar tidak ada pembulatan.
 func diAtasRata(T TabPeserta, n int) int {
 	total := 0
 	for i := 0; i < n; i++ {
@@ -55,7 +49,7 @@ func diAtasRata(T TabPeserta, n int) int {
 func main() {
 	var T TabPeserta
 	var n int
-	
+
 	fmt.Scan(&n)
 	for i := 0; i < n && i < NMAX; i++ {
 		fmt.Scan(&T[i].id, &T[i].nama, &T[i].nilai, &T[i].durasi)

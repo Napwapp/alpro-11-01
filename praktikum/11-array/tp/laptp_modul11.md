@@ -105,106 +105,74 @@ if A[i].testGrade >= batas {
 ### 2. nama.go
 ```go
 package main
-
 import "fmt"
 
-const NMAX int = 9999
-type arrString [NMAX]string
-
-func bacaData(A *arrString, n int) {
-	for i := 0; i < n; i++ {
-		fmt.Scan(&A[i])
-	}
+const NMAX int = 100
+type Peserta struct {
+	id, nama string
+	nilai    int
+	durasi   int
 }
 
-func cetakData(A arrString, n int) {
-	for i := 0; i < n; i++ {
-		if i > 0 {
-			fmt.Print(", ")
+type TabPeserta [NMAX]Peserta
+
+func idxTerbaik(T TabPeserta, n int) int {
+	idx := 0
+	for i := 1; i < n; i++ {
+		if T[i].nilai > T[idx].nilai ||
+			(T[i].nilai == T[idx].nilai && T[i].durasi < T[idx].durasi) {
+			idx = i
 		}
-		fmt.Print(A[i])
 	}
-	fmt.Println(".")
+	return idx
 }
 
-func sisipData(A *arrString, n *int, p int, x string) {
-	for i := *n; i > p-1; i-- {
-		A[i] = A[i-1]
+func idxTerendah(T TabPeserta, n int) int {
+	idx := 0
+	for i := 1; i < n; i++ {
+		if T[i].nilai < T[idx].nilai ||
+			(T[i].nilai == T[idx].nilai && T[i].durasi > T[idx].durasi) {
+			idx = i
+		}
 	}
-	A[p-1] = x
-	*n++
+	return idx
 }
 
-func hapusData(A *arrString, n *int, q int) {
-	for i := q - 1; i < *n-1; i++ {
-		A[i] = A[i+1]
+func diAtasRata(T TabPeserta, n int) int {
+	total := 0
+	for i := 0; i < n; i++ {
+		total += T[i].nilai
 	}
-	*n--
+	count := 0
+	for i := 0; i < n; i++ {
+		if T[i].nilai*n > total {
+			count++
+		}
+	}
+	return count
 }
 
 func main() {
-	var data arrString
-	var n, p, q int
-	var x string
+	var T TabPeserta
+	var n int
 
 	fmt.Scan(&n)
-	bacaData(&data, n)
-	fmt.Scan(&p, &x)
-	fmt.Scan(&q)
+	for i := 0; i < n && i < NMAX; i++ {
+		fmt.Scan(&T[i].id, &T[i].nama, &T[i].nilai, &T[i].durasi)
+	}
 
-	fmt.Print("Data awal: ")
-	cetakData(data, n)
+	best := idxTerbaik(T, n)
+	lowest := idxTerendah(T, n)
 
-	sisipData(&data, &n, p, x)
-	fmt.Print("Setelah penyisipan: ")
-	cetakData(data, n)
-
-	hapusData(&data, &n, q)
-	fmt.Print("Setelah penghapusan: ")
-	cetakData(data, n)
+	fmt.Println("Peserta terbaik:", T[best].id, T[best].nama, T[best].nilai, T[best].durasi)
+	fmt.Println("Peserta dengan nilai terendah:", T[lowest].id, T[lowest].nama, T[lowest].nilai, T[lowest].durasi)
+	fmt.Println("Jumlah peserta di atas rata-rata:", diAtasRata(T, n))
 }
 ```
 
 ##### Output
-![Screenshot output](/praktikum/11-array/tp/soal2/output.png)
+![Screenshot output](...)
 
 #### Deskripsi
-`nama.go` merupakan program untuk mengolah daftar nama yang disimpan dalam array `arrString`. Pertama program menginputkan n lalu daftar nama sebanyak n kali melalui prosedur `bacaData`, kemudian menginput posisi `p` serta nama yang akan disisipkan (variabel `x`), lalu menginputkan posisi `q` untuk nama yang akan dihapus (data nama yang index+1 nya == q akan dihapus).
-
-lalu program memanggil prosedur `cetakData` untuk menampilkan daftar nama-nama (awal). Kemudian prosedur `sisipData` dipanggil untuk menyisipkan 1 data nama baru kedalam daftar nama yang sudah ada 
- 
-`sisipData` menggunakan indeks `p-1`. Sebelum menyimpan nama baru, supaya nama yang di sisipkan di taruh dalam index sebelah kirinya nilai `p` atau sama saja dengan `p-1` sehingga data nama pada index yg sama dengan nilai `p` hingga n nya bergeser 1 posisi ke kanan:
-```go
-for i := *n; i > p-1; i-- {
-	A[i] = A[i-1]
-}
-A[p-1] = x
-*n++
-```
-
-Kemudian daftar data nya (setelah disisipkan) ditampilkan kembali menggunakan prosedur `cetakData`
-
-Setelah daftar ditampilkan kembali, prosedur `hapusData` menggunakan indeks `q-1` untuk menghapus nama yang indexnya sama dengan nilai `q`. Dan daftar data setelah data dengan dengan index tersebut telah dihapus ditampilkan kembali menggunakan prosedur `cetakData`
 
 ## Kesimpulan
-Kita bisa membentuk/mengaliaskan sebuah tipe data baru dari tipe data yang sebelumnya sudah ada di Golang dengan nama tipe data baru supaya lebih mudah dibaca dan dipahami dengan cara 
-```go
-type TipeDataAlias = int
-```
-sekarang tipe data int = TipeDataAlias
-
-Tipe bentukan juga bisa dibuat dari gabungan beberapa tipe data. Contohnya
-```go
-type applicant struct {
-	id, name     string
-	testGrade    float64
-	testDuration int
-}
-```
-`applicant` merupakan tipe bentukan berupa `struct` yang mengelompokkan id, nama, nilai tes, dan durasi tes dalam satu data. Dengan begitu, setiap data pelamar bisa disimpan dan diolah sebagai satu kesatuan. 
-
-Array merupakan kumpulan elemen dengan tipe data yang sama dan dengan kapasitas yang sudah ditentukan (array statis). Setiap elemen pada array diurutkan dan dapat diakses menggunakan index. Index dimulai dari 0 bukan 1. Contoh:
-```go
-nama := [2]string{"Nawaf", "Abduh"}
-```
-Pada contoh tersebut, `nama[0]` berisi `"Nawaf"` dan `nama[1]` berisi `"Abduh"`. Jadi, index menunjukkan posisi elemen di dalam array. 
