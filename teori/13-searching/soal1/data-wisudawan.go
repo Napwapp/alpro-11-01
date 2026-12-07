@@ -6,28 +6,30 @@ const nMax int = 1000
 
 type wisudawan struct {
 	nama, nim string
-	eprt      float64
+	eprt      int
 	semester  int
 	ipk       float64
 }
 
 type tabWisudawan [nMax]wisudawan
 
-func bacaWisudawan(T *tabWisudawan, n *int) {
+func isiData(T *tabWisudawan, n *int) {
+	var nim string
 	*n = 0
-	fmt.Scan(&T[*n].nim)
-
-	for T[*n].nim != "none" && *n < nMax {
+	fmt.Scan(&nim)
+	for nim != "none" && *n < nMax {
+		T[*n].nim = nim
 		fmt.Scan(&T[*n].nama, &T[*n].eprt, &T[*n].semester, &T[*n].ipk)
 		*n = *n + 1
-
-		fmt.Scan(&T[*n].nim)
+		if *n < nMax {
+			fmt.Scan(&nim)
+		}
 	}
 }
 
-func eprtMax(T tabWisudawan, n int) float64 {
+func eprtMax(T tabWisudawan, n int) int {
 	max := T[0].eprt
-	for i := 0; i < n; i++ {
+	for i := 1; i < n; i++ {
 		if T[i].eprt > max {
 			max = T[i].eprt
 		}
@@ -37,7 +39,7 @@ func eprtMax(T tabWisudawan, n int) float64 {
 
 func ipkMin(T tabWisudawan, n int) float64 {
 	min := T[0].ipk
-	for i := 0; i < n; i++ {
+	for i := 1; i < n; i++ {
 		if T[i].ipk < min {
 			min = T[i].ipk
 		}
@@ -54,18 +56,16 @@ func avgSemester(T tabWisudawan, n int) float64 {
 }
 
 func main() {
-	var (
-		T tabWisudawan
-		n int
-	)
+	var T tabWisudawan
+	var n int
 
-	bacaWisudawan(&T, &n)
+	isiData(&T, &n)
 
-	eprtMax := eprtMax(T, n)
-	ipkMin := ipkMin(T, n)
-	avgSemester := avgSemester(T, n)
-
-	fmt.Printf("EPRT Tertinggi: %.2f\n", eprtMax)
-	fmt.Printf("IPK Terendah: %.2f\n", ipkMin)
-	fmt.Printf("Rata-rata Semester: %.2f\n", avgSemester)
+	if n == 0 {
+		fmt.Println("Tidak ada data")
+	} else {
+		fmt.Println("EPRT Tertinggi:", eprtMax(T, n))
+		fmt.Printf("IPK Terendah: %.2f\n", ipkMin(T, n))
+		fmt.Printf("Rata-rata Semester: %.2f\n", avgSemester(T, n))
+	}
 }
