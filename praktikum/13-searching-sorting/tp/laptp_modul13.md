@@ -85,7 +85,7 @@ func main() {
 ```
 
 ##### Output
-![Screenshot output](/praktikum/13-sorting/tp/soal1/output.png)
+![Screenshot output](/praktikum/13-searching-sorting/tp/soal1/output.png)
 
 #### Deskripsi
 `digitpuluhan.go` Mencari digit puluhan berdasarkan `d` yang dimasukkan. 
@@ -239,7 +239,7 @@ func main() {
 ```
 
 ##### Output
-![Screenshot output](/praktikum/13-sorting/tp/soal2/output.png)
+![Screenshot output](/praktikum/13-searching-sorting/tp/soal2/output.png)
 
 #### Deskripsi
 `lomba.go` Mengurutkan data peserta lomba yang disimpan dalam array `TabPeserta`, lalu mencari posisi peringkat peserta berdasarkan `id` yang dimasukkan.
