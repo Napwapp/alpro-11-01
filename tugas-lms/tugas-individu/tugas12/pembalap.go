@@ -43,7 +43,8 @@ func main() {
 	for i := 0; i < n; i++ {
 		fmt.Scan(&data[i].nama, &data[i].waktuLap, &data[i].topSpeed, &data[i].pitStop, &data[i].poin)
 	}
-
+	
+	fmt.Println()
 	namaMax, namaMin, cepat := cariEkstrim(data, n)
 
 	fmt.Println(namaMax)
