@@ -273,7 +273,7 @@ func main() {
 ```
 
 #### Output
-![Screenshot Output Unguided](/praktikum/12-searching/unguided/output.png)
+![Screenshot Output Unguided](/praktikum/12-pencarian-nilai-ekstrim/unguided/output.png)
 
 #### Deskripsi
 `penonton.go` Merupakan program yang mencari nilai terkecil untuk nomor kursi yang merupakan bilangan ganjil dan nilai terbesar untuk nomor kursi yang merupakan bilangan genap. 

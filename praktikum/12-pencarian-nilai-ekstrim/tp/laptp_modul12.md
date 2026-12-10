@@ -52,7 +52,7 @@ func main() {
 ```
 
 ##### Output
-![Screenshot output](/praktikum/12-searching/tp/soal1/output.png)
+![Screenshot output](/praktikum/12-pencarian-nilai-ekstrim/tp/soal1/output.png)
 
 #### Deskripsi
 `digit-puluhan.go` Merupakan program untuk mencari bilangan puluhan terbesar dan terkecil dari sejumlah n bilangan yang dimasukkan. Contoh: salah satu bilangan yang dimasukkan adalah `2026` maka bilangan puluhannya `26`. Fungsi `idxPuluhanMax()` digunakan untuk mencari puluhan terbesar nya, dan fungsi `idxMinPuluhan()` digunakan untuk mencari puluhan terkecil nya. Algoritma nya cukup simpel, pertama kita menginisialisasi variabel untuk menyimpan nilai terbesar dan terkecil nya dengan elemen pertama pada array lalu membandingkannya dengan elemen array berikutnya, jika lebih besar maka `idx` diperbarui supaya kita bisa mengakses elemen digit puluhan terbesarnya, begitu pula untuk puluhan terkecil. Jika digit puluhan yang dibandingkannya sama, untuk maksimum dipilih dari bilangan yang memiliki nilai yang lebih tinggi dan untuk minimum dipilih bilangan yang memiliki nilai yang lebih kecil.
@@ -138,7 +138,7 @@ func main() {
 ```
 
 ##### Output
-![Screenshot output](/praktikum/12-searching/tp/soal2/output.png)
+![Screenshot output](/praktikum/12-pencarian-nilai-ekstrim/tp/soal2/output.png)
 
 #### Deskripsi
 `lomba.go` merupakan program untuk mencari peserta dengan nilai tertinggi dan terendah, serta menghitung jumlah peserta yang nilainya di atas rata-rata. Fungsi `idxTerbaik()` dan `idxTerendah()` digunakan untuk mencari nilai terbaik dan terendah nya. Seperti sebelumnya, nilai dari elemen array pertama dibandingkan dengan yg berikutnya (indeks 0 dengan 1) dan berlanjut hingga selesai. Jika nilainya lebih tinggi atau lebih rendah, indeks pilihan (`idx`) diperbarui dengan `i`. Jika nilai terbesar atau terkecil nya sama, peserta dengan durasi lebih singkat dipilih sebagai peserta terbaik, sedangkan untuk yang terendah, dipilih dari peserta yang durasi nya lebih lama. 
