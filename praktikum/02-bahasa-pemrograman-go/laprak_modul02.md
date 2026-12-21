@@ -385,4 +385,4 @@ Proses input dan output sederhana pada program Go dilakukan dengan mengimpor lib
 Program utama dalam bahasa Go selalu memiliki dua komponen wajib, yaitu `package main` sebagai penanda bahwa file tersebut berisi program utama dan `func main()` sebagai blok kode utama yang pertama kali dijalankan saat program dieksekusi. Di dalam struktur program juga dapat ditambahkan `import` untuk menggunakan paket yang dibutuhkan seperti `import "fmt"`.
 
 ## Referensi
-#### 1. Materi Pekan 2 di LMS - Skema dan Struktur Algoritma
+#### 1. Modul 2 Bahasa Pemrograman Go (Praktikum)
