@@ -52,7 +52,7 @@ func main() {
 
 #### Koding
 Penulisan kode sumber pada bahasa Go memiliki aturan dasar sebagai berikut:
-- Setiap program Go disimpan dalam file teks dengan ekstensi `.go`
+- Setiap program Go disimpan dalam file teks dengan ekstensi `.go` 
 - Setiap satu program lengkap Go disimpan dalam satu folder tersendiri. Satu program Go dapat dipecah ke dalam beberapa file `.go` selama masih berada di folder yang sama.
 
 #### Kompilasi
