@@ -300,7 +300,7 @@ func main() {
 ```
 
 #### Output
-![Screenshot Output Unguided](/praktikum/10-fungsi-prosedur/unguided/fungsi/output.png)
+![Screenshot Output Unguided](/praktikum/10-fungsi-dan-prosedur/unguided/fungsi/output.png)
 
 #### Deskripsi
 `gempa.go` merupakan program untuk menyimpan data-data sejumlah n gempa, yaitu: nama, tahun, dan magnitudo gempa yang data-datanya disimpan di Array `tabGempa`. Program akan menampilkan setiap gempa beserta kategorinya, rata-rata magnitudo, gempa dengan magnitudo tertinggi, dan jumlah gempa berkategori "Besar".
@@ -371,7 +371,7 @@ func main() {
 ```
 
 #### Output
-![Screenshot Output Unguided](/praktikum/10-fungsi-prosedur/unguided/prosedur/output.png)
+![Screenshot Output Unguided](/praktikum/10-fungsi-dan-prosedur/unguided/prosedur/output.png)
 
 #### Deskripsi
 `nim.go` merupakan program untuk menyimpan daftar NIM, mencari NIM yang dimasukkan, dan menggantinya jika ditemukan. Daftar NIM disimpan dalam array `tabNIM`.

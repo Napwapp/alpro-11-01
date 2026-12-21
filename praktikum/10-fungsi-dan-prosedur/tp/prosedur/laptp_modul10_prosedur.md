@@ -77,7 +77,7 @@ func main() {
 ```
 
 #### Output
-![Screenshot output](/praktikum/10-fungsi%20&%20prosedur/tp/prosedur/soal1/output.png)
+![Screenshot output](/praktikum/10-fungsi-dan-prosedur/tp/prosedur/soal1/output.png)
 
 
 #### Deskripsi
@@ -241,7 +241,7 @@ func main () {
 ```
 
 #### Output
-![Screenshot output](/praktikum/10-fungsi%20&%20prosedur/tp/prosedur/soal2/output.png)
+![Screenshot output](/praktikum/10-fungsi-dan-prosedur/tp/prosedur/soal2/output.png)
 
 #### Deskripsi
 `penduduk.go` Merupakan program untuk menyimpan data penduduk yang datanya terdiri dari: 

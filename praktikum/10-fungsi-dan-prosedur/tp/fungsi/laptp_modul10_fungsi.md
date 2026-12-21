@@ -64,7 +64,7 @@ func main() {
 ```
 
 #### Output
-![Screenshot output](/praktikum/10-fungsi%20&%20prosedur/tp/fungsi/soal1/output.png)
+![Screenshot output](/praktikum/10-fungsi-dan-prosedur/tp/fungsi/soal1/output.png)
 
 
 #### Deskripsi
@@ -188,7 +188,7 @@ func main() {
 ```
 
 #### Output
-![Screenshot output](/praktikum/10-fungsi%20&%20prosedur/tp/fungsi/soal2/output.png)
+![Screenshot output](/praktikum/10-fungsi-dan-prosedur/tp/fungsi/soal2/output.png)
 
 
 #### Deskripsi

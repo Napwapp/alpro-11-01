@@ -171,8 +171,41 @@ func main() {
 ```
 
 ##### Output
-![Screenshot output](...)
+![Screenshot output](/praktikum/11-array/tp/soal2/output.png)
 
 #### Deskripsi
+`nama.go` merupakan program untuk menyimpan dan mengolah data peserta yang terdiri dari ID, nama, nilai, dan durasi. Setiap peserta direpresentasikan oleh tipe struct `Peserta`, dan data-data peserta nya disimpan dalam array `TabPeserta` bertipe `Peserta` yang memiliki kapasitas `NMAX`.
+
+Pada fungsi `main`, program membaca jumlah peserta dan data setiap peserta, lalu memanggil fungsi `idxTerbaik` dan `idxTerendah` untuk mencari indeks peserta dengan nilai tertinggi dan terendah. Jika terdapat peserta dengan nilai yang sama, peserta terbaik dipilih berdasarkan durasi yang lebih singkat, sedangkan peserta dengan nilai terendah dipilih berdasarkan durasi yang lebih lama.
+```go
+if T[i].nilai > T[idx].nilai ||
+	(T[i].nilai == T[idx].nilai && T[i].durasi < T[idx].durasi) {
+	idx = i
+}
+```
+
+Fungsi `diAtasRata` menjumlahkan nilai seluruh peserta, kemudian menghitung jumlah peserta yang nilainya lebih besar dari rata-rata. Perbandingan dilakukan dengan mengalikan nilai peserta dengan jumlah peserta dan membandingkannya dengan total nilai. Setelah itu, program menampilkan data peserta terbaik, peserta dengan nilai terendah, dan jumlah peserta yang nilainya di atas rata-rata.
+```go
+if T[i].nilai*n > total {
+	count++
+}
+```
 
 ## Kesimpulan
+Dari TP ini saya paham bahwa: 
+1. Array
+Array merupakan kumpulan elemen dengan tipe data yang sama yang berfungsi untuk menyimpan dan mengolah data yang sejenis.
+
+2. Tipe bentukan
+Tipe Bentukan atau alias merupakan tipe bentukan yang dimana kita mendefinisikan tipe data baru dari tipe data yang sudah ada di Golang menggunakan kata kunci `type`.
+
+3. Struct
+serta `struct` untuk mengelompokkan beberapa variabel yang bersangkutan dalam satu kesatuan. Struct dapat dideklarasikan dengan `type`, kemudian diikuti nama structure nya, kemudian `struct`
+```go
+type mahasiswa struct {
+	nama, jurusan string
+	nim int
+}
+```
+
+Dan dari adanya TP modul ini, akan sangat berguna karena saya akan bisa menjadi jauh lebih mudah materi praktikum yang lebih mendetail nya nanti.
