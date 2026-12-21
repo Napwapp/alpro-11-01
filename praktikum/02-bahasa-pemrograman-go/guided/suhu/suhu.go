@@ -10,7 +10,7 @@ func main() {
 
 	// Input
 	fmt.Println("Konversi suhu.\n Masukkan suhu dalam satuan Celcius untuk di konversi ke satuan Fahrenheit, Raemur, dan Kelvin")
-	fmt.Scanln(&celcius)
+	fmt.Scan(&celcius)
 
 	// Konversi suhu
 	fahrenheit = celcius * 9 / 5 + 32

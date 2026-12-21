@@ -10,9 +10,9 @@ func main() {
 	)
 
 	// Membaca input dari pengguna
-	fmt.Scanln(&nama)
-	fmt.Scanln(&skorBahasaInggris)
-	fmt.Scanln(&skorMatematika)
+	fmt.Scan(&nama)
+	fmt.Scan(&skorBahasaInggris)
+	fmt.Scan(&skorMatematika)
 
 	// Operasi
 	totalSkor := skorBahasaInggris + skorMatematika

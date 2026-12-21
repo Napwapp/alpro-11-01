@@ -451,7 +451,7 @@ func main() {
 ```
 
 #### Output
-![Screenshot Output Unguided](/praktikum/13-searching-sorting/unguided/output.png)
+![Screenshot Output Unguided](/praktikum/13-searching-dan-sorting/unguided/output.png)
 
 #### Deskripsi
 `penonton.go` merupakan program untuk mengurutkan data penonton berdasarkan nomor kursi secara ascending menggunakan metode sorting `selection sort`, lalu menjawab apakah kursi `k` sudah ada yang menempati belum. Jika sudah program menampilkan informasi penonton yang menempati kursi. 

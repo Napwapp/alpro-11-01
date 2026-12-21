@@ -10,11 +10,11 @@ func main() {
 	// Input
 	fmt.Println("Masukkan 2 angka untuk menampilkan hasil operasi dari kedua angka tersebut (+, -, *, /, %) ")
 	fmt.Println("Masukkan angka pertama: ")
-	fmt.Scanln(&a)
+	fmt.Scan(&a)
 
 	for {
 		fmt.Println("\nMasukkan angka kedua: ")
-		fmt.Scanln(&b)
+		fmt.Scan(&b)
 
 		if b == 0 {
 			fmt.Println("Angka kedua tidak boleh 0. Silahkan coba lagi! ")

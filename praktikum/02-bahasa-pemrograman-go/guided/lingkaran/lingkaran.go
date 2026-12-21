@@ -11,7 +11,7 @@ func main() {
 
 	// Input
 	fmt.Print("Masukkan jari-jari lingkaran: ")
-	fmt.Scanln(&r)
+	fmt.Scan(&r)
 
 	// Operasi
 	luas = phi * r * r

@@ -10,9 +10,9 @@ func main() {
 
 	// Input nilai a dan b
 	fmt.Print("Masukkan nilai a: ")
-	fmt.Scanln(&a)
+	fmt.Scan(&a)
 	fmt.Print("Masukkan nilai b: ")
-	fmt.Scanln(&b)
+	fmt.Scan(&b)
 
 	// Tukar nilai a dan b
 	a, b = b, a
